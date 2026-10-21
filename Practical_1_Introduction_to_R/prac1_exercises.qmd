@@ -1,0 +1,57 @@
+---
+title: "Practical exercises"
+author: "Benjamin Shaw"
+editor: visual
+---
+
+### Functions
+
+```{r}
+round(3.14159, 0)
+```
+
+```{r}
+round(3.14159, 2)
+```
+
+```{r}
+print(seq(3.5, 20, 0.5))
+```
+
+#### Ordering arguments
+
+```{r}
+print(rep(5, 7))
+```
+
+### Variables
+
+```{r}
+# for example
+my_favourite_number <- 11
+my_favourite_word <- "hullabaloo"
+is_this_true <- FALSE
+
+print(class(my_favourite_number))
+
+print(class(my_favourite_word))
+
+
+print(class(is_this_true))
+```
+
+```{r}
+#| label: cell_table
+# for example
+cell_id_1 <- "CX1"
+cell_id_2 <- "CX2"
+
+treated_1 <- TRUE
+treated_2 <- FALSE
+
+n_before_1 <- 5415
+n_before_2 <- 8123
+
+n_after_1 <- 1432
+n_after_2 <- 7543
+```
