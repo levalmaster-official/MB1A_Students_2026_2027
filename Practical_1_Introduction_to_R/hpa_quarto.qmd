@@ -1,0 +1,53 @@
+---
+title: "Human Protein Atlas analysis"
+author: "Benjamin Shaw"
+editor: visual
+---
+
+The Human Protein Atlas (HPA) is a research project which was initiated in 2003 with the aim of mapping all the human proteins in cells, tissues, and organs using various omics technologies.
+
+There is a description of the brain data [here](https://www.proteinatlas.org/humanproteome/brain).
+
+## Brain data
+
+As part of the HPA project, genome expression was measured in different **anatomical regions** in humans, pigs and mice through quantification of RNA content.
+
+On this page, the total number of genes with regional elevated expression in the **forebrain** (cerebral cortex, basal ganglia, thalamus and hypothalamus) will be compared in the three reference animals.
+
+![](https://www.proteinatlas.org/images_static/human_brain_sagittal_color.svg){fig-align="center" width="220"}
+
+::: callout-note
+### Human brain
+
+```{r}
+Human_elevated_expression <- sum(180+83+57+110)
+
+print(paste("The number of genes which are regionally elevated in the human forebrain is", Human_elevated_expression))
+```
+:::
+
+::: callout-note
+### Pig brain
+
+```{r}
+Pig_elevated_expression <- sum(109+157+31+45)
+
+print(paste("The number of genes which are regionally elevated in the pig forebrain is", Pig_elevated_expression))
+
+```
+:::
+
+::: callout-note
+### Mouse brain
+
+```{r}
+# This calculates the number of genes with eleveated expression in the mouse forebrain
+
+Mouse_elevated_expression <- sum(55+185+60+98)
+
+print(paste("The number of genes which are regionally elevated in the mouse forebrain is", Mouse_elevated_expression))
+
+```
+:::
+
+Thus we can see that humans have the largest number of regionally elevated gene expression in the forebrain.
