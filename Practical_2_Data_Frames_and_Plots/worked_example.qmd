@@ -173,3 +173,65 @@ combined_bird_piv <- combined_bird_data |> pivot_longer(
 
 gt(combined_bird_piv)
 ```
+```{r}
+# Sort into spring migration and autumn migration data
+
+spring_location_types <- c("Breeding", "Stopover", "Winter")
+
+autumn_location_types <- c("Breeding", "Iberian", "Westmost", "Winter")
+
+spring_data <- combined_bird_piv |>
+  filter(`Location type` %in% spring_location_types)
+
+autumn_data <- combined_bird_piv |>
+  filter(`Location type` %in% autumn_location_types)
+
+write_csv(spring_data, "output/birds_spring.csv")
+write_csv(autumn_data, "output/birds_autumn.csv")
+```
+
+```{r}
+min_long <- spring_data |>
+  pull(longitude) |>
+  min()
+
+print(min_long)
+
+min_lat <- spring_data |>
+  pull(latitude) |>
+  min()
+
+print(min_lat)
+
+max_long <- spring_data |>
+  pull(longitude) |>
+  max()
+
+print(max_long)
+
+max_lat <- spring_data |>
+  pull(latitude) |>
+  max()
+
+print(max_lat)
+
+
+# Visualising spring migration paths of birds
+ggplot(
+  spring_data,
+  aes( x = longitude, y = latitude, color = Site, shape = `Location type`)
+  ) + 
+  geom_point(size = 3) +
+  annotation_borders(linewidth = 0.2) +
+  coord_quickmap(
+    xlim = c(min_long - 2, max_long + 2),
+    ylim = c(min_lat - 2, max_lat + 2)
+    ) +
+  geom_path(aes(group = Site)) +
+  ggtitle("Pied flycatcher spring migration routes") +
+  xlab("Longitude (°)") +
+  ylab("Latitude (°)") +
+  theme_minimal()
+
+
+```
