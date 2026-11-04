@@ -1,0 +1,37 @@
+---
+title: "UKHSA Data analysis"
+author: "Benjamin Shaw"
+editor: visual
+---
+
+```{r}
+library(tidyverse)
+library(gt)
+library(ggplot2)
+```
+
+```{r}
+rhinovirus <- read.csv("data/ukhsa-chart-download-rhinovirus.csv")
+
+gt(head(rhinovirus))
+```
+
+```{r}
+weather <- read.csv("data/weather_data.csv")
+
+weather$observation_time <- as.POSIXct(
+  weather$observation_time,
+  format = "%Y-%m-%d %H:%M:%S"
+)
+
+ggplot(weather, aes(
+  x = observation_time,
+  y = temperature_c
+)) +
+  geom_line(colour = "red") +
+  labs(
+    x = "Observation time",
+    y = "Temperature (°C)"
+  ) +
+  ggtitle("Temperature by date")
+```
