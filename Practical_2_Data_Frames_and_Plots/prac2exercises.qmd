@@ -24,3 +24,18 @@ print(y < 15)
 print(y > 20)
 print(y <= 12 )
 ```
+
+```{r}
+# Joining/combining data frames
+df_dept <- read_csv("data/depts.csv")
+df_score <- read_csv("data/scores.csv")
+
+gt(df_dept)
+gt(df_score)
+
+full_join_example <- full_join(df_dept, df_score)
+gt(full_join_example)
+
+inner_join_example <- inner_join(df_dept, df_score)
+gt(inner_join_example)
+```

@@ -116,3 +116,60 @@ migration_exc <- migration_data_selected |> filter(Site != "Spain")
 
 gt(migration_exc)
 ```
+```{r}
+# Group migration data by site
+migration_grouped <- migration_exc |> group_by(Site)
+
+glimpse(migration_grouped)
+```
+```{r}
+lat_df <- migration_grouped |>
+  summarise(Highest_Lat_Stopover = max(`Stopover latitude`, na.rm = TRUE))
+
+gt(lat_df)
+```
+```{r}
+lat_df <- migration_grouped |>
+  summarise(
+    Highest_Lat_Stopover = max(`Stopover latitude`, na.rm = TRUE),
+    Lowest_Lat_Stopover = min(`Stopover latitude`, na.rm = TRUE),
+    Mean_Lat_Stopover = mean(`Stopover latitude`, na.rm = TRUE),
+    Highest_Lat_Winter = max(`Winter latitude`, na.rm = TRUE),
+    Lowest_Lat_Winter = min(`Winter latitude`, na.rm = TRUE),
+    Mean_Lat_Winter = mean(`Winter latitude`, na.rm = TRUE)
+  )
+
+gt(lat_df)
+```
+```{r}
+# Summarised grouped data frame for migration_data
+
+migration_summary <- migration_grouped |>
+  summarise(
+    `Stopover latitude` = median(`Stopover latitude`, na.rm = TRUE),
+    `Stopover longitude` = median(`Stopover longtitude`, na.rm = TRUE),
+    `Iberian latitude` = median(`Iberian latitude`, na.rm = TRUE),
+    `Iberian longitude` = median(`Iberian longitude`, na.rm = TRUE),
+    `Westmost latitude` = median(`Westmost latitude`, na.rm = TRUE),
+    `Westmost longitude` = median(`Westmost longitude`, na.rm = TRUE),
+    `Winter latitude` = median(`Winter latitude`, na.rm = TRUE),
+    `Winter longitude` = median(`Winter longitude`, na.rm = TRUE)
+  )
+
+gt(migration_summary)
+```
+```{r}
+# Combine bird breeding and migration data
+combined_bird_data <- full_join(bird_breeding_exc, migration_summary)
+
+gt(combined_bird_data)
+```
+```{r}
+combined_bird_piv <- combined_bird_data |> pivot_longer(
+  cols = ends_with(c("latitude", "longitude"), ignore.case = TRUE),
+  names_sep = " ",
+  names_to = c("Location type", ".value")
+)
+
+gt(combined_bird_piv)
+```
