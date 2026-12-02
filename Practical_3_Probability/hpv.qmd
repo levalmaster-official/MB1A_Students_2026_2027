@@ -3,23 +3,94 @@ title: "Human papillomarvirus data"
 editor: visual
 ---
 
-## Quarto
-
-Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
-
-## Running Code
-
-When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+## Cervical screening data
 
 ```{r}
-1 + 1
+library(tidyverse)
+library(gt)
+set.seed(42)
 ```
-
-You can add options to executable code like this
 
 ```{r}
-#| echo: false
-2 * 2
+hpv_df <- read_csv("data/cm_all_ages.csv")
+gt(hpv_df)
+
+truepos <- hpv_df |>
+  filter(
+    HPV_Status == "HPV+",
+    Cytology == "Abnormal"
+  ) |>
+  pull(N_individuals)
+
+trueneg <- hpv_df |>
+  filter(
+    HPV_Status == "HPV-",
+    Cytology == "Normal"
+  ) |>
+  pull(N_individuals)
+
+falsepos <- hpv_df |>
+  filter(
+    HPV_Status == "HPV+",
+    Cytology == "Normal"
+  ) |>
+  pull(N_individuals)
+
+falseneg <- hpv_df |>
+  filter(
+    HPV_Status == "HPV-",
+    Cytology == "Abnormal"
+  ) |>
+  pull(N_individuals)
 ```
 
-The `echo: false` option disables the printing of code (only output is displayed).
+```{r}
+hpv_count <- truepos + falsepos
+
+prop_abnormal_given_hpv <- truepos / hpv_count
+print(prop_abnormal_given_hpv)
+
+negative_count <- falseneg + trueneg
+prop_abnormal_given_nohpv <- falseneg / negative_count
+
+print(prop_abnormal_given_nohpv)
+
+
+sensitivity <- truepos / (truepos + falseneg)
+
+print(sensitivity)
+
+specificity <- trueneg / (trueneg + falsepos)
+
+print(specificity)
+```
+
+```{r}
+cyt_statuses_20_29 <- rbinom(10000, size = 1, prob = 0.0508)
+cyt_statuses_30_49 <- rbinom(10000, size = 1, prob = 0.0181)
+cyt_statuses_50_64 <- rbinom(10000, size = 1, prob = 0.0047)
+
+n_mod_sev_20_29 <- sum(cyt_statuses_20_29)
+n_ok_20_29 <- 10000 - n_mod_sev_20_29
+n_mod_sev_30_49 <- sum(cyt_statuses_30_49)
+n_ok_30_49 <- 10000 - n_mod_sev_30_49
+n_mod_sev_50_64 <- sum(cyt_statuses_50_64)
+n_ok_50_64 <- 10000 - n_mod_sev_50_64
+
+ages <- c("20-29", "30-49", "50-64")
+probs <- c(0.0508, 0.0181, 0.0047)
+
+results <- tibble()
+for (i in 1:length(ages)) {
+  simulation <- rbinom(10000, 1, prob = probs[i])
+  row <- tibble(
+    age = ages[i],
+    perc = probs[i],
+    nModerateSevere = sum(simulation == 1),
+    nNot = sum(simulation == 0)
+  )
+  results <- results |>
+    bind_rows(row)
+}
+gt(results)
+```

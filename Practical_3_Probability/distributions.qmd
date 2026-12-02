@@ -3,23 +3,63 @@ title: "Distributions"
 editor: visual
 ---
 
-## Quarto
-
-Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
-
-## Running Code
-
-When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+## Visualising fish length
 
 ```{r}
-1 + 1
+library(tidyverse)
+library(gt)
+library(janitor)
+library(moments)
+set.seed(42)
 ```
-
-You can add options to executable code like this
 
 ```{r}
-#| echo: false
-2 * 2
+fish_data <- read.csv("data/fish.csv") |> clean_names()
+
+geo <- fish_data |> filter(genus == "Geotria")
+
+ggplot(geo, aes (x = total_length_cm)) +
+  geom_histogram() +
+  ggtitle("Distribution of total length in Geotria fish")
+xlab("Total length /cm")
+ylab("Number of fish") +
+  theme_minimal()
 ```
 
-The `echo: false` option disables the printing of code (only output is displayed).
+```{r}
+ggplot(geo, aes(
+  x = total_length_cm
+)) +
+  geom_histogram(aes(y = after_stat(density)),
+                 bins = 30
+  ) +
+  ggtitle("Distribution of total length in Geotria fish  - Observed") +
+  xlab("Total length (cm)") +
+  ylab("Density") +
+  theme_minimal()
+
+# Calculate the observed mean and standard deviation
+mean_obs <- mean(pull(geo, total_length_cm))
+sd_obs <- sd(pull(geo, total_length_cm))
+
+# Draw the plot
+ggplot(geo, aes(
+  x = total_length_cm
+)) +
+  geom_histogram(aes(y = after_stat(density)),
+                 bins = 50
+  ) +
+  stat_function(
+    fun = dnorm,
+    args = list(mean = mean_obs, sd = sd_obs)
+  ) +
+  ggtitle("Distribution of total length in Geotria fish  -\nObserved and Theoretical") +
+  xlab("Total length (cm)") +
+  ylab("Density") +
+  theme_minimal()
+```
+
+```{r}
+skew <- skewness(pull(geo, total_length_cm))
+print(skew)
+```
