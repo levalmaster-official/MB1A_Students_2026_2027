@@ -1,0 +1,47 @@
+---
+title: "Practical 3 exercises"
+editor: visual
+---
+```{r}
+library(tidyverse)
+library(gt)
+set.seed(42)
+```
+
+## For loops
+
+``` {r}
+set.seed(42)
+for (i in seq_len(20)) {
+  j <- i^3
+  print(j)
+}
+```
+
+```{r}
+set.seed(42)
+
+for (i in seq_len(5)) {
+  print(paste(sample(letters, 5, replace = TRUE), collapse=""))
+}
+```
+
+```{r}
+set.seed(42)
+
+breakfast <- c("eggs", "bacon", "sausages", "toast")
+
+nums <- seq_len(5)
+breakfast_dataframe <- tibble()
+
+for (i in seq_len(10)){
+  item <- sample(breakfast, size = 1)
+  num <- sample(nums, size = 1)
+  row <- tibble(
+    item = item,
+    count = num
+  )
+  breakfast_dataframe <- bind_rows(breakfast_dataframe, row)
+}
+gt(breakfast_dataframe)
+```
