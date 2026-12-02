@@ -94,3 +94,64 @@ for (i in 1:length(ages)) {
 }
 gt(results)
 ```
+
+```{r}
+prop_hpv_given_normal <- 1 - specificity
+
+hpv_count_ab_20_29 <- sum(rbinom(n_mod_sev_20_29, size = 1, prob = sensitivity))
+hpv_count_ab_30_49 <- sum(rbinom(n_mod_sev_30_49, size = 1, prob = sensitivity))
+hpv_count_ab_50_64 <- sum(rbinom(n_mod_sev_50_64, size = 1, prob = sensitivity))
+
+hpv_count_norm_20_29 <- sum(rbinom(n_ok_20_29, size = 1, prob = specificity))
+hpv_count_norm_30_49 <- sum(rbinom(n_ok_30_49, size = 1, prob = specificity))
+hpv_count_norm_50_64 <- sum(rbinom(n_ok_50_64, size = 1, prob = specificity))
+
+n_hpv_20_29 <- hpv_count_ab_20_29 + hpv_count_norm_20_29
+n_hpv_30_49 <- hpv_count_ab_30_49 + hpv_count_norm_30_49
+n_hpv_50_64 <- hpv_count_ab_50_64 + hpv_count_norm_50_64
+
+row_20_29 <- tibble(
+  age_range = "20-29",
+  n_hpv = n_hpv_20_29,
+  n_abnormal_cells = n_mod_sev_20_29,
+  n_hpv_and_abnormal_cells = hpv_count_ab_20_29
+)
+
+row_30_49 <- tibble(
+  age_range = "30-49",
+  n_hpv = n_hpv_30_49,
+  n_abnormal_cells = n_mod_sev_30_49,
+  n_hpv_and_abnormal_cells = hpv_count_ab_30_49
+)
+
+row_50_64 <- tibble(
+  age_range = "50-64",
+  n_hpv = n_hpv_50_64,
+  n_abnormal_cells = n_mod_sev_50_64,
+  n_hpv_and_abnormal_cells = hpv_count_ab_50_64
+)
+
+results <- bind_rows(row_20_29, row_30_49, row_50_64)
+gt(results)
+```
+
+```{r}
+df <- tibble(
+  x = c(1, 2, 1, 3),
+  y = c(3, 4, 1, 6)
+)
+gt(df)
+
+df <- df |>
+  mutate(x_plus_y = x + y)
+
+gt(df)
+
+results <- results |> mutate(
+  Abnormal_given_hrHPV = n_hpv_and_abnormal_cells / n_hpv
+)
+
+gt(results)
+
+
+```
